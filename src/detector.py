@@ -131,7 +131,7 @@ class PCBDetector:
         upper = ocr_text.upper()
         des_match = re.search(r"(?<![A-Z0-9])([RCDULJQT]\d+)(?![A-Z0-9])", upper)
         designator = des_match.group(1) if des_match else ""
-        parsed_val = self._parse_value_token(upper, designator)
+        parsed_val = self.parse_value_token(upper, designator)
         for part_key, info in self.parts_db.get("known_parts", {}).items():
             if re.search(rf"(?<![A-Z0-9]){re.escape(part_key.upper())}(?![A-Z0-9])", upper):
                 ptype = info.get("part_type", "ic")
@@ -293,9 +293,9 @@ class PCBDetector:
                 suffix = side_name[0].upper()
                 duplicate_idx = 1
                 des = f"{original_des}_{suffix}"
-            while des in u_d:
-                duplicate_idx += 1
-                des = f"{original_des}_{suffix}{duplicate_idx}"
+                while des in u_d:
+                    duplicate_idx += 1
+                    des = f"{original_des}_{suffix}{duplicate_idx}"
                 review = True
                 notes = f"{notes} | Disambiguated duplicate designator".strip(" |")
             u_d.add(des)
