@@ -13,7 +13,10 @@ Also this project is still under development phase so consider this as a version
 # What my project does
 
 * its a local python project for inspecting a 2 layer pcb images and generating schematic drafts.
-* first it aligns top and board image 
+* first it aligns top and board images and extract copper trace masks using OpenCv.
+* then it detects components and pins using yolo and reads silkscreen text with paddleocr
+* then it builds pin to copper connectivity graph using networkx which generates nets and flags
+* all these are exported into json, csv and kicad_sch files
 
 # How to run this project
 
@@ -32,7 +35,7 @@ python run_pipeline.py --board sample_board
 ```
 You can also provide custom YOLO weights.
 ```
-python run_pipeline.py --board sample_board --weights file.pt
+python run_pipeline.py --board sample_board --weights path/to/file.pt
 ```
 Evaluate against a ground truth json file:
 ```
