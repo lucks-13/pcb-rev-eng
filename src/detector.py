@@ -92,14 +92,17 @@ class PCBDetector:
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
-        des_match = re.search(r"\b([RCDULJQT]\d+)\b", upper)
+        des_match = re.search(r"(?<![A-Z0-9])([RCDULJQT]\d+)(?![A-Z0-9])", upper)
         designator = des_match.group(1) if des_match else ""
+        val_match = re.search(r"(?<![A-Z0-9])(\d+(?:[.,]\d+)?\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)?)(?![A-Z0-9])", upper)
+        parsed_val = val_match.group(1).strip() if val_match and val_match.group(1).strip() != designator else ""
         for part_key, info in self.parts_db.get("known_parts", {}).items():
             if re.search(rf"(?<![A-Z0-9]){re.escape(part_key.upper())}(?![A-Z0-9])", upper):
                 ptype = info.get("part_type", "ic")
                 default_prefix = {"resistor" : "R", "capacitor" : "C", "ic" : "U", "diode" : "D", "inductor" : "L"}.get(ptype, "U")
                 des = designator or f"{default_prefix}_{part_key.upper()}"
-                return (des, ptype, info.get("default_value", part_key), info.get("footprint", "SOIC-8"), 0.90, False, f"Matched known part {part_key} from OCR : {ocr_text}")
+                val = parsed_val or info.get("default_value", part_key)
+                return (des, ptype, val, info.get("footprint", "SOIC-8"), 0.88, False, f"Matched {part_key} from OCR : {ocr_text}")
         prefix = designator[0] if designator else ""
         type_map = {
             "R" : ("resistor", "0805", "R_UNK?"),
@@ -112,47 +115,54 @@ class PCBDetector:
             "T" : ("transistor", "SOT-23", "T_UNK?")
         }
         if prefix in type_map:
-            ptype, fp, val = type_map[prefix]
-            needs_review = ptype in ("capacitor", "inductor", "ic", "transistor")
+            ptype, fp, default_val = type_map[prefix]
+            val = parsed_val if parsed_val else default_val
+            needs_review = (parsed_val == "") or (ptype in ("capacitor", "inductor", "ic", "transistor"))
             notes = f"OCR : {ocr_text}" if ocr_text else "Designator inferred, verify value/footprint"
-            return designator, ptype, val, fp, 0.75, needs_review, notes
+            return designator, ptype, val, fp, 0.75 if parsed_val else 0.65, needs_review, notes
+        if parsed_val:
+            return ("", raw_cls or "unknown", parsed_val, "UNKNOWN", 0.55, True, f"OCR value candidate : {ocr_text}")
         return ("", raw_cls or "unknown", "UNK?", "UNKNOWN", 0.40, True, f"Unclassified part, OCR : {ocr_text}" if ocr_text else "Unclassified part, no OCR text")
 
     def fallback_boxes(self, img: np.ndarray) -> List[Tuple[str, Tuple[int, int, int, int]]]:
         h, w = img.shape[:2]
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        blur = cv2.GaussianBlur(gray, (3, 3), 0)
-        _, dark_mask = cv2.threshold(blur, 55, 255, cv2.THRESH_BINARY_INV)
-        edges = cv2.Canny(blur, 50, 150)
-        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-        combined = cv2.bitwise_or(dark_mask, cv2.dilate(edges, kernel, iterations = 1))
-        closed = cv2.morphologyEx(combined, cv2.MORPH_CLOSE, kernel, iterations = 1)
+        clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
+        norm = clahe.apply(gray)
+        blur = cv2.GaussianBlur(norm, (3, 3), 0)
+        edges = cv2.Canny(blur, 40, 130)
+        rect_k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+        closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, rect_k, iterations = 2)
         contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
-        min_area = max(80, int(0.00008 * w * h))
-        max_area = int(0.15 * w * h)
+        min_area = max(120, int(0.0001 * w * h))
+        max_area = int(0.20 * w * h)
         border = 4
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
             x2, y2 = x + bw, y + bh
             if x <= border or y <= border or x2 >= w - border or y2 >= h - border:
                 continue
-            if bw < 12 or bh < 12:
+            if bw < 14 or bh < 14:
                 continue
             area = bw * bh
             if not (min_area <= area <= max_area):
                 continue
+            cnt_area = cv2.contourArea(cnt)
+            rect_fill = cnt_area / max(1.0, float(area))
+            if rect_fill < 0.35:
+                continue
             aspect = bw / max(1, bh)
-            if not (0.2 <= aspect <= 6.0):
+            if not (0.2 <= aspect <= 5.5):
                 continue
             candidates.append((area, (x, y, x2, y2)))
         candidates.sort(key=lambda item: item[0], reverse=True)
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
-            if any(self.iou(box, prev) > 0.25 for prev in selected):
+            if any(self.iou(box, prev) > 0.30 for prev in selected):
                 continue
             selected.append(box)
-            if len(selected) >= 30:
+            if len(selected) >= 60:
                 break
         return [("candidate", box) for box in selected]
 
