@@ -1,0 +1,219 @@
+{
+  "board_name": "10",
+  "img_size": [
+    1600,
+    1200
+  ],
+  "components": [
+    {
+      "designator": "X_AUTO_1",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        939,
+        470,
+        991,
+        542
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, no OCR text",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_2",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        132,
+        288,
+        337,
+        353
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : NE555",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_3",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        1046,
+        127,
+        1142,
+        202
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : RS | 4J",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_4",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        295,
+        538,
+        661,
+        640
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : Cr | ur",
+      "needs_review": true,
+      "symbol": ""
+    }
+  ],
+  "pins": [
+    {
+      "pin_id": "X_AUTO_1.1",
+      "designator": "X_AUTO_1",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        939,
+        506
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_1.2",
+      "designator": "X_AUTO_1",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        991,
+        506
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.1",
+      "designator": "X_AUTO_2",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        132,
+        320
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.2",
+      "designator": "X_AUTO_2",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        337,
+        320
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_3.1",
+      "designator": "X_AUTO_3",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        1046,
+        164
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_3.2",
+      "designator": "X_AUTO_3",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1142,
+        164
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_4.1",
+      "designator": "X_AUTO_4",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        295,
+        589
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_4.2",
+      "designator": "X_AUTO_4",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        661,
+        589
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_001.1",
+      "designator": "VIA_001",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        996,
+        444
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    }
+  ],
+  "nets": [
+    {
+      "net_name": "NET_001",
+      "pins": [
+        "VIA_001.1",
+        "X_AUTO_1.1",
+        "X_AUTO_1.2",
+        "X_AUTO_2.1",
+        "X_AUTO_2.2",
+        "X_AUTO_3.1",
+        "X_AUTO_3.2"
+      ],
+      "confi": 0.3986,
+      "flags": [
+        "low_confidence"
+      ]
+    }
+  ]
+}
