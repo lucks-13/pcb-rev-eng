@@ -1,0 +1,4 @@
+NetName,Designator,Pin,Confidence,Flags
+NET_001,VIA_001,1,0.75,
+NET_001,VIA_002,1,0.75,
+NET_001,VIA_003,1,0.75,
