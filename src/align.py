@@ -53,5 +53,4 @@ def align_btm_to_top(top_img : np.ndarray, btm_img : np.ndarray) -> np.ndarray:
     inliers = int(mask.sum()) if mask is not None else 0
     if inliers < 10 or not valid_homogrphy(H, w, h):
         return flipped
-    wraped = cv2.warpPerspective(flipped, H, (w, h), flags = cv2.INTER_LINEAR, borderMode = cv2.BORDER_REPLICATE)
-    return wraped if wraped is not None and wraped.size > 0 else flipped
+    return cv2.warpPerspective(flipped, H, (w, h), flags = cv2.INTER_LINEAR, borderMode = cv2.BORDER_REPLICATE)

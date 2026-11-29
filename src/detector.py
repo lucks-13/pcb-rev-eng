@@ -6,7 +6,6 @@ from pathlib import Path
 from typing import List, Tuple, Dict, Optional, Set
 from .schema import ComponentItem, PinNode
 import urllib.request
-import urllib.error
 import os
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -175,8 +174,7 @@ class PCBDetector:
         h, w = img.shape[:2]
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
-        norm = clahe.apply(gray)
-        blur = cv2.GaussianBlur(norm, (3, 3), 0)
+        edges_src = cv2.GaussianBlur(clahe.apply(gray), (3, 3), 0)
         raw_blur = cv2.GaussianBlur(gray, (3, 3), 0)
         bg_med = float(np.median(raw_blur))
         p15 = float(np.percentile(raw_blur, 15))
@@ -184,7 +182,7 @@ class PCBDetector:
         _, dark_mask = cv2.threshold(raw_blur, dark_thresh, 255, cv2.THRESH_BINARY_INV)
         low_edge = int(np.clip(0.66 * bg_med, 25, 120))
         high_edge = int(np.clip(1.33 * bg_med, low_edge + 30, 220))
-        edges = cv2.Canny(blur, low_edge, high_edge)
+        edges = cv2.Canny(edges_src, low_edge, high_edge)
         small_k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
         dark_clean = cv2.morphologyEx(dark_mask, cv2.MORPH_OPEN, small_k, iterations = 1)
         dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, small_k, iterations = 1)
