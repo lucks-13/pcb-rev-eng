@@ -275,7 +275,11 @@ class PCBDetector:
                 fp += 1
         fn = max(0, len(gtb) - tp)
         tn = max(0, ntn)
-        precision = tp / float(tp + fp) if (tp )
+        precision = tp / float(tp + fp) if (tp + fp) > 0 else (1.0 if fn == 0 else 0.0)
+        recall = tp / float(tp + fn) if (tp + fn) > 0 else (1.0 if fp == 0 else 0.0)
+        f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
+        denom = tp + fp + fn + tn
+        accuracy = (tp + tn) / float(denom) if denom 
 
 
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
