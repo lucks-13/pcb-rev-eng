@@ -98,7 +98,16 @@ class PCBDetector:
                 return cleaned
         return ""
 
-    def ollama_refine_metadata(self, ocr_text : str, )    
+    def ollama_refine_metadata(self, ocr_text : str, designator : str, part_type : str, value : str, footprint : str, model : str = "qwen2.5:3b", host : str = "http://localhost:11434") -> Optional[Dict[str, str]]:
+        if not ocr_text.strip():
+            return None
+        prompt = (
+            "Return ONLY a JSON object with keys "
+            '"designator", "part_type", "value", "footprint". '
+            'Allowed part_type: ["resistor", "capacitor", "inductor", "diode", "ic", "transistor", "connector", "unknown"]. '
+            f"OCR: {ocr_text!r}, designator: {designator!r}, type: {part_type!r}, value: {value!r}, footprint: {footprint!r}"
+        )
+        
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
