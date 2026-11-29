@@ -20,7 +20,10 @@ def export_factory_package(board_name : str, out_dir : Path, kicad_cli_path : Op
     if not pcb_path.exists():
         raise FileNotFoundError(f"Missing {pcb_path}.")
     cli = find_kicad_cli(kicad_cli_path)
-    fab_dir = out_dir / "fab"
+    resolved_out = out_dir.resolve()
+    fab_dir = (resolved_out / "fab").resolve()
+    if fab_dir.parent != resolved_out:
+        raise ValueError("Invalid fab output dir path.")
     if fab_dir.exists():
         shutil.rmtree(fab_dir)
     fab_dir.mkdir(parents = True, exist_ok = True)
