@@ -25,7 +25,6 @@ def build_netlist(top_mask : np.ndarray, btm_mask : np.ndarray, pins : List[PinN
         pin_nodes = sorted([n for n in comp if not n.startswith(("TOP_COPPER_", "BOTTOM_COPPER_"))])
         if len(pin_nodes) < 2:
             continue
-
         pin_confidences = [G.nodes[n]["meta"].confi for n in pin_nodes]
         confi = round(sum(pin_confidences) / len(pin_confidences), 4)
         flags : List[str] = []
@@ -34,7 +33,6 @@ def build_netlist(top_mask : np.ndarray, btm_mask : np.ndarray, pins : List[PinN
         if confi < 0.60:
             flags.append("low_confidence")
         nets.append(NetEntry(net_name = f"NET_{idx:03d}", pins = pin_nodes, confi = confi, flags = flags))
-
         idx += 1
     return nets
 
