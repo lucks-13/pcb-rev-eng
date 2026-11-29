@@ -49,8 +49,9 @@ def align_btm_to_top(top_img : np.ndarray, btm_img : np.ndarray) -> np.ndarray:
         return flipped
     src_pts = np.float32([kp2[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)
     dst_pts = np.float32([kp1[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-    H, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 5.0)
+    H, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 4.0)
     inliers = int(mask.sum()) if mask is not None else 0
     if inliers < 10 or not valid_homogrphy(H, w, h):
         return flipped
-    return cv2.warpPerspective(flipped, H, (w, h))
+    wraped = cv2.warpPerspective(flipped, H, (w, h), flags = cv2.INTER_LINEAR, borderMode = cv2.BORDER_REPLICATE)
+    return 
