@@ -30,7 +30,7 @@ def build_lib_symbol(comp : ComponentItem, pin_count : int) -> List[str]:
         "inductor" : "L",
         "diode" : "D",
         "ic" : "U",
-        "tranistor" : "Q",
+        "transistor" : "Q",
         "connector" : "J"
     }
     ref_prefix = prefix_map.get(comp.part_type.lower(), comp.designator[:1].upper() if comp.designator else "U")
@@ -117,8 +117,12 @@ def export_kicad_sch(draft : BroardDraft, out_dir : Path) -> Path:
         '  (paper "A3")',
         "  (lib_symbols"
     ]
+    seen_symbols = set()
     for comp in draft.components:
-        lines.extend(build_lib_symbol(comp, pin_count_for_comp(comp, draft)))
+        sym_key = comp.symbol or "Device:R"
+        if sym_key not in seen_symbols:
+            seen_symbols.add(sym_key)
+            lines.extend(build_lib_symbol(comp, pin_count_for_comp(comp, draft)))
     lines.append("  )")
     start_x, start_y = 35.0, 35.0
     step_x = 58.0
