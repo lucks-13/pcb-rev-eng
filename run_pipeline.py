@@ -98,7 +98,14 @@ def main():
     print(f"Done. Exported {len(components)} components, {len(pins)} pins, {len(nets)} nets to {out_dir}")
     if args.gt:
         gt_path = Path(args.gt)
-    elif (b)
+    elif (board_dir / "gt.json").exists():
+        gt_path = board_dir / "gt.json"
+    else:
+        gt_path = out_dir / "gt.json"
+    if gt_path.exists():
+        gt_boxes = load_gt_box(gt_path)
+        pred_boxes = [comp.bbox for comp in components]
+        metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_)
 
 
     
