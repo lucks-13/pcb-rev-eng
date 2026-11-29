@@ -46,8 +46,8 @@ def main():
     parser.add_argument("--out-dir", default = "", help = "Optional custom output dir.")
     parser.add_argument("--package-factory", action = "store_true", help = "Export Gerbers")
     parser.add_argument("--kicad-cli", default = "", help = "Optional path to kicad cli executable")
-    parser.add_argument("--gt", default = "", help = "Optional path to")
-    parser.add_argument("--iou-threshold")
+    parser.add_argument("--gt", default = "", help = "Optional path to ground truth json file for evaluation")
+    parser.add_argument("--iou-threshold", type = float, default = 0.30, help = "IoU threshold for detection evaluation")
     args = parser.parse_args()
     board_dir = Path("data/boards") / args.board
     out_dir = Path(args.out_dir) if args.out_dir else (Path("outputs") / args.board)
@@ -79,6 +79,10 @@ def main():
     export_draft(draft, out_dir)
     render_debug_overlay(board_dir, out_dir)
     print(f"Done. Exported {len(components)} components, {len(pins)} pins, {len(nets)} nets to {out_dir}")
+    if args.gt:
+        gt_boxes = load_gt_box(Path(args.gt))
+        pred_boxes = [comp.bbox for comp in components]
+        
     if args.package_factory:
         zip_file = export_factory_package(board_name = args.board, out_dir = out_dir, kicad_cli_path = args.kicad_cli or None)
         print(f"Packaged factory bundle : {zip_file}")
