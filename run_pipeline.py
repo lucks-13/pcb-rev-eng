@@ -68,7 +68,10 @@ def main():
     detector = PCBDetector(parts_db_path = Path("data/parts_db.json"), yolo_weights = Path(args.weights) if args.weights else None, use_gpu = False)
     components, pins = detector.detect(top_align, btm_align, [])
     vias_xy = [(vx, vy) for (vx, vy) in raw_vias_xy if not any (c.bbox[0] <= vx <= c.bbox[2] and c.bbox[1] <= vy <= c.bbox[3] for c in components)]
-    for idx, (vx, vy) in 
+    for idx, (vx, vy) in enumerate(vias_xy, start = 1):
+        via_id = f"VIA_{idx:03d}"
+        pins.append(PinNode(pin_id = f"{via_id}.1", designator = via_id, pin_num = "1", side = "through", xy = (int(vx), int(vy)), confi = 0.75))
+        
 
     nets = build_netlist(top_mask, btm_mask, pins)
     draft = BroardDraft(board_name = args.board, img_size = (1600, 1200), components = components, pins = pins, nets = nets)
