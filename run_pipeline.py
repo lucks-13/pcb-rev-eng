@@ -1,5 +1,7 @@
 import argparse
+import json
 from pathlib import Path
+from typing import List, Tuple
 import cv2
 import numpy as np
 from src.schema import BroardDraft, PinNode
@@ -44,6 +46,8 @@ def main():
     parser.add_argument("--out-dir", default = "", help = "Optional custom output dir.")
     parser.add_argument("--package-factory", action = "store_true", help = "Export Gerbers")
     parser.add_argument("--kicad-cli", default = "", help = "Optional path to kicad cli executable")
+    parser.add_argument("--gt", default = "", help = "Optional path to")
+    parser.add_argument("--iou-threshold")
     args = parser.parse_args()
     board_dir = Path("data/boards") / args.board
     out_dir = Path(args.out_dir) if args.out_dir else (Path("outputs") / args.board)
