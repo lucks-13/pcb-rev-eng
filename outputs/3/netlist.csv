@@ -1,0 +1,16 @@
+NetName,Designator,Pin,Confidence,Flags
+NET_001,X_AUTO_1,1,0.34,low_confidence
+NET_001,X_AUTO_1,2,0.34,low_confidence
+NET_002,X_AUTO_2,1,0.34,low_confidence
+NET_002,X_AUTO_2,2,0.34,low_confidence
+NET_003,X_AUTO_3,1,0.34,low_confidence
+NET_003,X_AUTO_3,2,0.34,low_confidence
+NET_004,VIA_001,1,0.75,
+NET_004,VIA_002,1,0.75,
+NET_004,VIA_003,1,0.75,
+NET_004,VIA_004,1,0.75,
+NET_004,VIA_005,1,0.75,
+NET_004,VIA_006,1,0.75,
+NET_004,VIA_007,1,0.75,
+NET_004,VIA_008,1,0.75,
+NET_004,VIA_009,1,0.75,

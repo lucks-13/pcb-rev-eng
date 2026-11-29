@@ -1,5 +1,0 @@
-NetName,Designator,Pin,Confidence,Flags
-NET_001,VIA_001,1,0.545,
-NET_001,VIA_002,1,0.545,
-NET_001,X_AUTO_1,1,0.545,
-NET_001,X_AUTO_1,2,0.545,
