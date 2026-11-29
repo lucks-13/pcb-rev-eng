@@ -257,6 +257,7 @@ class PCBDetector:
 
     @classmethod
     def evaluate_detections(cls, p_box : List[Tuple[int, int, int, int]], gtb : List[Tuple[int, int, int, int]], iou_t : float = 0.30, ntn : int = 0) -> Dict[str, float]:
+        iou_t = max(0.0, min(1.0, float(iou_t)))
         mgt : Set[int] = set()
         tp = 0
         fp = 0
@@ -280,7 +281,6 @@ class PCBDetector:
         precision = tp / float(tp + fp) if (tp + fp) > 0 else (1.0 if fn == 0 else 0.0)
         recall = tp / float(tp + fn) if (tp + fn) > 0 else (1.0 if fp == 0 else 0.0)
         f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
-        iou_t = max(0.0, min(1.0, float(iou_t)))
         denom = tp + fp + fn + tn
         accuracy = (tp + tn) / float(denom) if denom > 0 else 1.0
         return {
