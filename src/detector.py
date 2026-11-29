@@ -254,7 +254,8 @@ class PCBDetector:
         return inter / float(area_a)
 
     @classmethod
-    def evaluate_detections(cls, p_boxes : List[Tuple[int, int, int]]):
+    def evaluate_detections(cls, p_box : List[Tuple[int, int, int, int]], gtb : List[Tuple[int, int, int, int]], iou : float = 0.30, ntn : int = 0) -> Dict[str, float]:
+        mgt : Set[int] = set()
 
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
         x1, y1, x2, y2 = comp.bbox
