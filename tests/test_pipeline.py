@@ -25,4 +25,15 @@ def sample_board(board_dir : Path) -> None:
     btm = np.full((600, 800, 3), (25, 65, 25), dtype = np.uint8)
     cv2.rectangle(top, (150, 150), (240, 230), (30, 30, 30), -1)
     cv2.rectangle(top, (500, 150), (590, 230), (30, 30, 30), -1)
-    cv2.line(top, (240))
+    cv2.line(top, (240, 190), (500, 190), (235, 235, 235), 6)
+    cv2.line(btm, (200, 190), (600, 190), (235, 235, 235), 6)
+    cv2.imwrite(str(board_dir / "top.png"), top)
+    cv2.imwrite(str(board_dir / "bottom.png"), btm)
+
+class TestPipeline(unittest.TestCase):
+    def test_pipeline_review_reexport(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            board_dir = tmp_path / "board_sample"
+            out_dir = tmp_path / "out_sample"
+            parts_db_path = tmp_path / "parts_db.json"
