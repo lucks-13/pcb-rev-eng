@@ -10,7 +10,10 @@ this project is currently use a 2 layered boards, refer sample board for referen
 
 Also this project is still under development phase so consider this as a version 1
 
-# What 
+# What my project does
+
+* its a local python project for inspecting a 2 layer pcb images and generating schematic drafts.
+* first it aligns top and board image 
 
 # How to run this project
 
@@ -31,10 +34,15 @@ You can also provide custom YOLO weights.
 ```
 python run_pipeline.py --board sample_board --weights file.pt
 ```
+Evaluate against a ground truth json file:
+```
+python run_pipeline.py --board sample_board --gt path/to/gt.json --iou-threshold 0.30
+```
 To specify a custom output directory:
 ```
 python run_pipeline.py --board sample_board --out-dir outputs/custom_board
 ```
+
 To view the component and net summary:
 ```
 python -m src.review_cli --board sample_board --summary
@@ -55,11 +63,13 @@ To approve a reviewed component:
 ```
 python -m src.review_cli --board sample_board --part R1 --approve --reexport
 ```
+
 # What i learned
 * learned Image processing and feature detection using OpenCV
 * implemented object detection using yolo
 * connected component analysis for copper region extraction
 * used graph based connectivity reconstruction using NetworkX
+* exporting structured json, csv and kicad schematic
 
 # Ai Disclosure
 
