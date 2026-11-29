@@ -63,8 +63,10 @@ class PCBDetector:
             if crop.size == 0:
                 texts.append("")
                 continue
+
             crop_up = cv2.resize(crop, None, fx = 2.0, fy = 2.0, interpolation = cv2.INTER_CUBIC)
             found : List = []
+            for c_
             try:
                 if hasattr(self.ocr, "predict"):
                     res = self.ocr.predict(crop_up)
@@ -85,6 +87,7 @@ class PCBDetector:
             except Exception:
                 pass
             texts.append(" | ".join(found))
+            
         return texts
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
