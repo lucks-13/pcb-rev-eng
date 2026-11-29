@@ -5,6 +5,8 @@ import numpy as np
 from pathlib import Path
 from typing import List, Tuple, Dict, Optional, Set
 from .schema import ComponentItem, PinNode
+import urllib.request
+import urllib.error
 import os
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -115,7 +117,7 @@ class PCBDetector:
             "options" : {"temperature" : 0.1}
         }).encode("utf-8")
         try:
-            
+            req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data = payload, )
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
