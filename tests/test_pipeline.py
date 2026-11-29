@@ -69,5 +69,13 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(metrics["fp"], 0.0)
             self.assertEqual(metrics["fn"], 0.0)
             first_desig = components[0].designator
-            upd
+            updated = apply_tweak(out_dir = out_dir, designator = first_desig, value = "10k", footprint = "0805", clear_review = True)
+            self.assertTrue(updated)
+            re_export_from_edited_json(out_dir)
+            edited = json.loads((out_dir / "draft_board.json").read_text(encoding = "utf-8"))
+            edited_comp = next(c for c in edited["components"] if c["designator"] == first_desig)
+            self.assertEqual(edited_comp["value"], "10k")
+            self.assertFalse(edited_comp["needs_review"])
+            
+
 
