@@ -193,11 +193,10 @@ class PCBDetector:
         contours_edge, _ = cv2.findContours(edge_closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         contours = list(contours_dark) + list(contours_edge)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
-        
-        min_w = max(20, int(0.014 * w))
-        min_h = max(18, int(0.015 * h))
-        min_area = max(400, int(0.00025 * w * h))
-        max_area = int(0.20 * w * h)
+        min_w = max(16, int(0.010 * w))
+        min_h = max(16, int(0.012 * h))
+        min_area = max(220, int(0.00012 * w * h))
+        max_area = int(0.06 * w * h)
         border = 4
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
@@ -214,18 +213,19 @@ class PCBDetector:
             if rect_fill < 0.10:
                 continue
             aspect = bw / max(1, bh)
-            if not (0.2 <= aspect <= 5.5):
+            if not (0.20 <= aspect <= 5.0):
                 continue
-            candidates.append((area, (x, y, x2, y2)))
+            aspect_penalty = 1.0 if 0.35 <= aspect <= 3.5 else 0.75
+            score = int(10000 * rect_fill * aspect_penalty)
+            candidates.append((score, (x, y, x2, y2)))
         candidates.sort(key=lambda item: item[0], reverse=True)
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
-            if any(self.iou(box, prev) > 0.35 or self.containment(box, prev) >= 0.80 for prev in selected):
+            if any(self.iou(box, prev) > 0.40 or self.containment(box, prev) >= 0.75 for prev in selected):
                 continue
             selected.append(box)
             if len(selected) >= 60:
                 break
-            
         return [("candidate", box) for box in selected]
 
     @staticmethod
