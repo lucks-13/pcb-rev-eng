@@ -107,7 +107,15 @@ class PCBDetector:
             'Allowed part_type: ["resistor", "capacitor", "inductor", "diode", "ic", "transistor", "connector", "unknown"]. '
             f"OCR: {ocr_text!r}, designator: {designator!r}, type: {part_type!r}, value: {value!r}, footprint: {footprint!r}"
         )
-        
+        payload = json.dumps({
+            "model" : model,
+            "prompt" : prompt,
+            "stream" : False,
+            "format" : "json",
+            "options" : {"temperature" : 0.1}
+        }).encode("utf-8")
+        try:
+            
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
