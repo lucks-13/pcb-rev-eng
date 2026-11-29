@@ -239,6 +239,10 @@ class PCBDetector:
         area_b = max(1, (bx2 - bx1) * (by2 - by1))
         return inter / float(area_a + area_b - inter)
 
+    @staticmethod
+    def containment(a : Tuple[int, int, int], b : Tuple[int, int, int, int]) -> float:
+        
+
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
         x1, y1, x2, y2 = comp.bbox
         fp_info = self.parts_db.get("footprints", {}).get(comp.footprint, {})
