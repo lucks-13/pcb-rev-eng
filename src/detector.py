@@ -191,14 +191,14 @@ class PCBDetector:
         edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, small_k, iterations = 1)
         contours_dark, _ = cv2.findContours(dark_clean, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         contours_edge, _ = cv2.findContours(edge_closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        
         contours = list(contours_dark) + list(contours_edge)
+        if not contours:
+            return []
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
         min_w = max(16, int(0.010 * w))
         min_h = max(16, int(0.012 * h))
         min_area = max(220, int(0.00012 * w * h))
-        max_area = int(0.06 * w * h)
-        
+        max_area = max(min_area, int(0.06 * w * h))
         border = 4
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
@@ -280,6 +280,7 @@ class PCBDetector:
         precision = tp / float(tp + fp) if (tp + fp) > 0 else (1.0 if fn == 0 else 0.0)
         recall = tp / float(tp + fn) if (tp + fn) > 0 else (1.0 if fp == 0 else 0.0)
         f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
+        iou_t = max(0.0, min(1.0, float(iou_t)))
         denom = tp + fp + fn + tn
         accuracy = (tp + tn) / float(denom) if denom > 0 else 1.0
         return {
