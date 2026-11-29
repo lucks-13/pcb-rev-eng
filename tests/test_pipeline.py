@@ -50,6 +50,11 @@ class TestPipeline(unittest.TestCase):
             btm_mask = extract_trace_mark(btm_aligned)
             self.assertEqual(top_mask.shape, (1200, 1600))
             self.assertEqual(btm_mask.shape, (1200, 1600))
-            de
+            detector = PCBDetector(parts_db_path = parts_db_path, yolo_weights = None, use_gpu = False)
+            detector.ocr = None
+            components, pins = detector.detect(top_aligned, btm_aligned, [])
+            self.assertGreaterEqual(len(components), 2)
+            pins.append(PinNode(pin_id = "VIA_001.1", designator = "VIA_001", pin_num = "1", side = "through", xy = ))
+
 
 
