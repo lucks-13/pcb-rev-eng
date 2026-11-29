@@ -1,0 +1,14 @@
+NetName,Designator,Pin,Confidence,Flags
+NET_001,U1,1,0.6863,high_pin_count
+NET_001,U1,2,0.6863,high_pin_count
+NET_001,U1,3,0.6863,high_pin_count
+NET_001,U1,4,0.6863,high_pin_count
+NET_001,VIA_001,1,0.6863,high_pin_count
+NET_001,VIA_002,1,0.6863,high_pin_count
+NET_001,VIA_003,1,0.6863,high_pin_count
+NET_001,VIA_004,1,0.6863,high_pin_count
+NET_001,VIA_005,1,0.6863,high_pin_count
+NET_001,VIA_006,1,0.6863,high_pin_count
+NET_001,VIA_007,1,0.6863,high_pin_count
+NET_001,X_AUTO_1,1,0.6863,high_pin_count
+NET_001,X_AUTO_1,2,0.6863,high_pin_count

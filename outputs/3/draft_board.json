@@ -1,0 +1,410 @@
+{
+  "board_name": "3",
+  "img_size": [
+    1600,
+    1200
+  ],
+  "components": [
+    {
+      "designator": "L3",
+      "part_type": "inductor",
+      "value": "10U",
+      "footprint": "0805",
+      "bbox": [
+        773,
+        667,
+        893,
+        747
+      ],
+      "confi": 0.75,
+      "notes": "OCR : L3 | 10U",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "U2",
+      "part_type": "ic",
+      "value": "IC_UNK?",
+      "footprint": "SOIC-8",
+      "bbox": [
+        1027,
+        448,
+        1242,
+        588
+      ],
+      "confi": 0.65,
+      "notes": "OCR : MCP2551 | U2",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_1",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        995,
+        545,
+        1110,
+        584
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : RS | SS0R",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_2",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        1230,
+        208,
+        1340,
+        283
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : DS | 2214",
+      "needs_review": true,
+      "symbol": ""
+    }
+  ],
+  "pins": [
+    {
+      "pin_id": "L3.1",
+      "designator": "L3",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        773,
+        707
+      ],
+      "confi": 0.6375,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "L3.2",
+      "designator": "L3",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        893,
+        707
+      ],
+      "confi": 0.6375,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.1",
+      "designator": "U2",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        1027,
+        465
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.2",
+      "designator": "U2",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        1027,
+        500
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.3",
+      "designator": "U2",
+      "pin_num": "3",
+      "side": "top",
+      "xy": [
+        1027,
+        535
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.4",
+      "designator": "U2",
+      "pin_num": "4",
+      "side": "top",
+      "xy": [
+        1027,
+        570
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.5",
+      "designator": "U2",
+      "pin_num": "5",
+      "side": "top",
+      "xy": [
+        1242,
+        465
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.6",
+      "designator": "U2",
+      "pin_num": "6",
+      "side": "top",
+      "xy": [
+        1242,
+        500
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.7",
+      "designator": "U2",
+      "pin_num": "7",
+      "side": "top",
+      "xy": [
+        1242,
+        535
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "U2.8",
+      "designator": "U2",
+      "pin_num": "8",
+      "side": "top",
+      "xy": [
+        1242,
+        570
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_1.1",
+      "designator": "X_AUTO_1",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        995,
+        564
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_1.2",
+      "designator": "X_AUTO_1",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1110,
+        564
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.1",
+      "designator": "X_AUTO_2",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        1230,
+        245
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.2",
+      "designator": "X_AUTO_2",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1340,
+        245
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_001.1",
+      "designator": "VIA_001",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        411,
+        560
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_002.1",
+      "designator": "VIA_002",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        573,
+        560
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_003.1",
+      "designator": "VIA_003",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        1243,
+        588
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_004.1",
+      "designator": "VIA_004",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        671,
+        898
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_005.1",
+      "designator": "VIA_005",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        792,
+        899
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_006.1",
+      "designator": "VIA_006",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        803,
+        899
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_007.1",
+      "designator": "VIA_007",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        815,
+        899
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    }
+  ],
+  "nets": [
+    {
+      "net_name": "NET_001",
+      "pins": [
+        "L3.1",
+        "L3.2",
+        "U2.1",
+        "U2.2",
+        "U2.3",
+        "U2.4",
+        "U2.5",
+        "U2.6",
+        "U2.7",
+        "U2.8",
+        "VIA_001.1",
+        "VIA_002.1",
+        "VIA_003.1",
+        "VIA_004.1",
+        "VIA_005.1",
+        "VIA_006.1",
+        "VIA_007.1",
+        "X_AUTO_2.1",
+        "X_AUTO_2.2"
+      ],
+      "confi": 0.6118,
+      "flags": [
+        "high_pin_count"
+      ]
+    },
+    {
+      "net_name": "NET_002",
+      "pins": [
+        "X_AUTO_1.1",
+        "X_AUTO_1.2"
+      ],
+      "confi": 0.34,
+      "flags": [
+        "low_confidence"
+      ]
+    }
+  ]
+}
