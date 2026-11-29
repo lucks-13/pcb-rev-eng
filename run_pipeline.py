@@ -34,6 +34,11 @@ def load_gt_box(gt_path : Path) -> List[Tuple[int, int, int, int]]:
             raw_boxes = data["boxes"]
         elif isinstance(data.get("components"), list):
             raw_boxes = [item["bbox"] for item in data["components"] if isinstance(item, dict) and "bbox" in item]
+    gt_boxes : List[Tuple[int, int, int, int]] = []
+    for box in raw_boxes:
+        if isinstance(box, (list, tuple)) and len(box) == 4:
+            gt_boxes.append((int(box[0]), int(box[1]), int(box[2]), int(box[3])))
+    return gt_boxes
 
 def find_cand_vias(top_mask : np.ndarray, btm_mask : np.ndarray) -> list[tuple[int, int]]:
     overlap = cv2.bitwise_and(top_mask, btm_mask)
@@ -96,7 +101,7 @@ def main():
         pred_boxes = [comp.bbox for comp in components]
         metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
         print(
-
+            f"Eval (IoU >= {args.iou_thres})"
         )
     if args.package_factory:
         zip_file = export_factory_package(board_name = args.board, out_dir = out_dir, kicad_cli_path = args.kicad_cli or None)
