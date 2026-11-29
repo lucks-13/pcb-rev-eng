@@ -195,7 +195,7 @@ class PCBDetector:
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
         min_w = max(16, int(0.010 * w))
         min_h = max(16, int(0.012 * h))
-        min_area = max(220, int(0.00012 * w * h))
+        min_area = max(260, int(0.00015 * w * h))
         max_area = int(0.06 * w * h)
         border = 4
         for cnt in contours:
@@ -217,8 +217,11 @@ class PCBDetector:
                 continue
             aspect_penalty = 1.0 if 0.35 <= aspect <= 3.5 else 0.75
             score = int(10000 * rect_fill * aspect_penalty)
-            candidates.append((score, (x, y, x2, y2)))
-        candidates.sort(key=lambda item: item[0], reverse=True)
+            candidates.append((score, area, x, y, (x, y, x2, y2)))
+        candidates.sort(key=lambda item: (-item[0], -item[1], item[2], item[3]))
+        selected: List[Tuple[int, int, int, int]] = []
+        for _, _, _, _, box in candidates:
+
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
             if any(self.iou(box, prev) > 0.40 or self.containment(box, prev) >= 0.75 for prev in selected):
