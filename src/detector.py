@@ -63,7 +63,6 @@ class PCBDetector:
             if crop.size == 0:
                 texts.append("")
                 continue
-
             crop_up = cv2.resize(crop, None, fx = 2.0, fy = 2.0, interpolation = cv2.INTER_CUBIC)
             found : List = []
             for c_img in (crop_up, cv2.flip(crop_up, 1)):
@@ -78,16 +77,17 @@ class PCBDetector:
                                     if float(conf) >= 0.40 and str(txt).strip():
                                         found.append(str(txt).strip())
                     else:
-                        result = self.ocr.ocr(crop_up, cls = True)
+                        result = self.ocr.ocr(c_img, cls = True)
                         if result and result[0]:
                             for line in result[0]:
                                 txt, conf = line[1][0], line[1][1]
-                                if conf >= 0.45 and txt.strip():
+                                if conf >= 0.40 and txt.strip():
                                     found.append(txt.strip())
                 except Exception:
                     pass
-                texts.append(" | ".join(found))
-            
+                if found:
+                    break
+            texts.append(" | ".join(found))
         return texts
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
@@ -122,25 +122,28 @@ class PCBDetector:
         h, w = img.shape[:2]
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         blur = cv2.GaussianBlur(gray, (3, 3), 0)
-        edges = cv2.Canny(blur, 40, 140)
+        _, dark_mask = cv2.threshold(blur, 55, 255, cv2.THRESH_BINARY_INV)
+        edges = cv2.Canny(blur, 50, 150)
         kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-        dilated = cv2.dilate(edges, kernel, iterations=1)
-        closed = cv2.morphologyEx(dilated, cv2.MORPH_CLOSE, kernel, iterations=1)
+        combined = cv2.bitwise_or(dark_mask, cv2.dilate(edges, kernel, iterations = 1))
+        closed = cv2.morphologyEx(combined, cv2.MORPH_CLOSE, kernel, iterations = 1)
         contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
-        min_area = max(100, int(0.0001 * w * h))
-        max_area = int(0.08 * w * h)
+        min_area = max(80, int(0.00008 * w * h))
+        max_area = int(0.15 * w * h)
         border = 4
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
             x2, y2 = x + bw, y + bh
             if x <= border or y <= border or x2 >= w - border or y2 >= h - border:
                 continue
+            if bw < 12 or bh < 12:
+                continue
             area = bw * bh
             if not (min_area <= area <= max_area):
                 continue
             aspect = bw / max(1, bh)
-            if not (0.15 <= aspect <= 7.0):
+            if not (0.2 <= aspect <= 6.0):
                 continue
             candidates.append((area, (x, y, x2, y2)))
         candidates.sort(key=lambda item: item[0], reverse=True)
