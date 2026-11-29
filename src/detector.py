@@ -265,6 +265,17 @@ class PCBDetector:
                 if gt_idx in mgt:
                     continue
                 score = cls.iou(pred_box, gt_box)
+                if score >= b_iou:
+                    b_iou = score
+                    b_gt_idx = gt_idx
+            if b_gt_idx is not None:
+                mgt.add(b_gt_idx)
+                tp += 1
+            else:
+                fp += 1
+        fn = max(0, len(gtb) - tp)
+        tn = max(0, ntn)
+        precision = tp / float(tp + fp) if (tp )
 
 
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
