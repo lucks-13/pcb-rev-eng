@@ -1,0 +1,3 @@
+Designator,PartType,Value,Footprint,Confidence,NeedsReview,Notes
+C4,capacitor,C_UNK?,0805,0.65,True,OCR : C4 | 1000
+C3,capacitor,C_UNK?,0805,0.65,True,OCR : C3 | 1001

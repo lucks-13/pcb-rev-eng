@@ -1,0 +1,5 @@
+Designator,PartType,Value,Footprint,Confidence,NeedsReview,Notes
+X_AUTO_1,candidate,UNK?,UNKNOWN,0.4,True,"Unclassified part, OCR : GA328 | U"
+X_AUTO_2,candidate,UNK?,UNKNOWN,0.4,True,"Unclassified part, OCR : ATMEGA328"
+C4,capacitor,C_UNK?,0805,0.65,True,OCR : C4 | 1000
+C3,capacitor,C_UNK?,0805,0.65,True,OCR : C3 | 1001

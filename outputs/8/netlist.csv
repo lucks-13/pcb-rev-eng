@@ -1,0 +1,14 @@
+NetName,Designator,Pin,Confidence,Flags
+NET_001,C2,1,0.5695,low_confidence
+NET_001,C2,2,0.5695,low_confidence
+NET_001,U2,1,0.5695,low_confidence
+NET_001,U2,2,0.5695,low_confidence
+NET_001,U2,3,0.5695,low_confidence
+NET_001,U2,4,0.5695,low_confidence
+NET_001,U2,5,0.5695,low_confidence
+NET_001,U2,6,0.5695,low_confidence
+NET_001,U2,7,0.5695,low_confidence
+NET_001,U2,8,0.5695,low_confidence
+NET_002,X_AUTO_1,1,0.34,low_confidence
+NET_002,X_AUTO_1,2,0.34,low_confidence
+NET_002,X_AUTO_2,2,0.34,low_confidence

@@ -1,0 +1,214 @@
+{
+  "board_name": "9",
+  "img_size": [
+    1600,
+    1200
+  ],
+  "components": [
+    {
+      "designator": "X_AUTO_1",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        868,
+        304,
+        993,
+        396
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : GA328 | U",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "X_AUTO_2",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        208,
+        766,
+        483,
+        858
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : ATMEGA328",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "C4",
+      "part_type": "capacitor",
+      "value": "C_UNK?",
+      "footprint": "0805",
+      "bbox": [
+        1021,
+        779,
+        1136,
+        854
+      ],
+      "confi": 0.65,
+      "notes": "OCR : C4 | 1000",
+      "needs_review": true,
+      "symbol": ""
+    },
+    {
+      "designator": "C3",
+      "part_type": "capacitor",
+      "value": "C_UNK?",
+      "footprint": "0805",
+      "bbox": [
+        852,
+        462,
+        1064,
+        724
+      ],
+      "confi": 0.65,
+      "notes": "OCR : C3 | 1001",
+      "needs_review": true,
+      "symbol": ""
+    }
+  ],
+  "pins": [
+    {
+      "pin_id": "X_AUTO_1.1",
+      "designator": "X_AUTO_1",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        868,
+        350
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_1.2",
+      "designator": "X_AUTO_1",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        993,
+        350
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.1",
+      "designator": "X_AUTO_2",
+      "pin_num": "1",
+      "side": "top",
+      "xy": [
+        208,
+        812
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_2.2",
+      "designator": "X_AUTO_2",
+      "pin_num": "2",
+      "side": "top",
+      "xy": [
+        483,
+        812
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "C4.1",
+      "designator": "C4",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        1021,
+        816
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "C4.2",
+      "designator": "C4",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1136,
+        816
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "C3.1",
+      "designator": "C3",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        852,
+        593
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "C3.2",
+      "designator": "C3",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1064,
+        593
+      ],
+      "confi": 0.5525,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    }
+  ],
+  "nets": [
+    {
+      "net_name": "NET_001",
+      "pins": [
+        "X_AUTO_1.1",
+        "X_AUTO_1.2",
+        "X_AUTO_2.1",
+        "X_AUTO_2.2"
+      ],
+      "confi": 0.34,
+      "flags": [
+        "low_confidence"
+      ]
+    },
+    {
+      "net_name": "NET_002",
+      "pins": [
+        "C3.1",
+        "C4.1",
+        "C4.2"
+      ],
+      "confi": 0.5525,
+      "flags": [
+        "low_confidence"
+      ]
+    }
+  ]
+}

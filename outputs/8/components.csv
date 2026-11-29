@@ -1,0 +1,5 @@
+Designator,PartType,Value,Footprint,Confidence,NeedsReview,Notes
+C2,capacitor,10U,0805,0.75,True,OCR : C2 | 10U
+U2,ic,IC_UNK?,SOIC-8,0.65,True,OCR : ATMEGA328 | U2
+X_AUTO_1,candidate,UNK?,UNKNOWN,0.4,True,"Unclassified part, OCR : USS"
+X_AUTO_2,candidate,UNK?,UNKNOWN,0.4,True,"Unclassified part, OCR : USS"
