@@ -31,6 +31,7 @@ def build_lib_symbol(comp : ComponentItem, pin_count : int) -> List[str]:
         '      (in_bom yes)',
         '      (on_board yes)',
         '      (property "Reference" "U" (at 0 3.81 0)',
+        
         '        (effects (font (size 1.27 1.27))))',
         f'      (property "Value" "{esc(comp.value)}" (at 0 1.27 0)',
         '        (effects (font (size 1.27 1.27))))',
