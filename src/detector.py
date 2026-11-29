@@ -90,6 +90,9 @@ class PCBDetector:
             texts.append(" | ".join(found))
         return texts
 
+    def parse_value_token(self, upper : str, designator : str) -> str:
+        tokens = re.findall(r"(?<![A-Z0-9])(\d+(?:[U|K|M|R|N|P]\d+|\.\d+\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)?|\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)))(?![A-Z0-9])")
+
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
         des_match = re.search(r"(?<![A-Z0-9])([RCDULJQT]\d+)(?![A-Z0-9])", upper)
