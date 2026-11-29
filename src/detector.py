@@ -193,6 +193,7 @@ class PCBDetector:
         contours_edge, _ = cv2.findContours(edge_closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         contours = list(contours_dark) + list(contours_edge)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
+        
         min_w = max(20, int(0.014 * w))
         min_h = max(18, int(0.015 * h))
         min_area = max(400, int(0.00025 * w * h))
@@ -219,11 +220,12 @@ class PCBDetector:
         candidates.sort(key=lambda item: item[0], reverse=True)
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
-            if any(self.iou(box, prev) > 0.30 or self.containment(box, prev) >= 0.65 for prev in selected):
+            if any(self.iou(box, prev) > 0.35 or self.containment(box, prev) >= 0.80 for prev in selected):
                 continue
             selected.append(box)
             if len(selected) >= 60:
                 break
+            
         return [("candidate", box) for box in selected]
 
     @staticmethod
