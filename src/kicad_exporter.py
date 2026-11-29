@@ -31,7 +31,7 @@ def build_lib_symbol(comp : ComponentItem, pin_count : int) -> List[str]:
         "diode" : "D",
         "ic" : "U",
         "tranistor" : "Q",
-        "c"
+        "connector" : "J"
     }
     ref_prefix = prefix_map.get(comp.part_type.lower(), comp.designator[:1].upper() if comp.designator else "U")
     lines = [
@@ -85,7 +85,7 @@ def build_lib_symbol(comp : ComponentItem, pin_count : int) -> List[str]:
 
 def build_symbol_instance(comp : ComponentItem, cx : float, cy : float, pin_count : int) -> List[str]:
     symbol_name = comp.symbol or "Device:R"
-    return [
+    lines = [
         f'  (symbol (lib_id "{esc(symbol_name)}") (at {cx} {cy} 0)',
         f'    (unit 1)',
         f'    (exclude_from_sim no)',
@@ -98,9 +98,11 @@ def build_symbol_instance(comp : ComponentItem, cx : float, cy : float, pin_coun
         '      (effects (font (size 1.27 1.27))))',
         f'    (property "Footprint" "{esc(comp.footprint)}" (at {cx} {cy} 0)',
         '      (effects (font (size 1.27 1.27)) hide))',
-        '    (pin "1" (uuid ' + uid() + '))',
-        '  )'
     ]
+    for p_num in range(1, pin_count + 1):
+        lines.append(f'    (pin "{p_num}" (uuid {uid()}))')
+    lines.append('  )')
+    return lines
 
 def export_kicad_sch(draft : BroardDraft, out_dir : Path) -> Path:
     out_dir.mkdir(parents = True, exist_ok = True)
@@ -142,7 +144,7 @@ def export_kicad_sch(draft : BroardDraft, out_dir : Path) -> Path:
             frac = (p_idx + 0.5) / len(comp_pins)
             py = round(cy - h / 2.0 + frac * h, 2)
             left_side = p_idx < (len(comp_pins) / 2)
-            px = round(cx - w / 2.0 - 4.0, 2)
+            px = round(cx - w / 2.0 - 4.0, 2) if left_side else round(cx + w / 2.0 + 4.0, 2)
             net_name = net_lookup.get((comp.designator, p.pin_num), "")
             if net_name:
                 lines.extend([
