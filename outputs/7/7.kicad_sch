@@ -1,0 +1,269 @@
+(kicad_sch
+  (version 20231120)
+  (generator "pcb_rev_eng_draft")
+  (generator_version "1.0")
+  (uuid a40a95e4-f5db-44d1-936d-0e508daa1125)
+  (paper "A3")
+  (lib_symbols
+    (symbol "Device:R"
+      (pin_names (offset 0.7))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U" (at 0 3.81 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "IC_UNK?" (at 0 1.27 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" "SOIC-8" (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "body"
+        (rectangle
+          (start -5.08 -5.08)
+          (end 5.08 5.08)
+          (stroke (width 0) (type default))
+          (fill (type background))
+          (uuid 6d4f5cc4-c2b9-466c-a135-6258ed09bdf9)
+        )
+      )
+        (pin passive line (at -7.62 -3.81 0) (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+          (uuid e6175d3b-7560-4a33-b069-c7aa6aa4a460)
+        )
+        (pin passive line (at -7.62 -1.27 0) (length 2.54)
+          (name "2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+          (uuid f0fcc579-494d-437d-b34f-05585098a2e5)
+        )
+        (pin passive line (at -7.62 1.27 0) (length 2.54)
+          (name "3" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+          (uuid 4d40b6ed-5a94-4417-9f48-b6c5c3bbc5e0)
+        )
+        (pin passive line (at -7.62 3.81 0) (length 2.54)
+          (name "4" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+          (uuid a54ded72-3d6b-473c-8823-f973b02cf819)
+        )
+        (pin passive line (at 7.62 -3.81 180) (length 2.54)
+          (name "5" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
+          (uuid cde01983-b8c5-4053-8c31-241d757b1c6a)
+        )
+        (pin passive line (at 7.62 -1.27 180) (length 2.54)
+          (name "6" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27))))
+          (uuid 0539ddfc-0dc8-48aa-be8c-4aa53b0d4e3a)
+        )
+        (pin passive line (at 7.62 1.27 180) (length 2.54)
+          (name "7" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27))))
+          (uuid c3940bec-3c38-4ce6-a9e0-063e66def4e8)
+        )
+        (pin passive line (at 7.62 3.81 180) (length 2.54)
+          (name "8" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27))))
+          (uuid e344e600-78e2-4c7c-8a29-aa4e7ab53183)
+        )
+      )
+    )
+  )
+  (symbol (lib_id "Device:R") (at 35.0 45.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (uuid 425bd094-ae31-4228-9c81-0845e3d4cbf6)
+    (property "Reference" "U1" (at 35.0 37.78 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "IC_UNK?" (at 35.0 53.019999999999996 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "SOIC-8" (at 35.0 45.4 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid dfd9d9b7-8af8-4d1f-9f0d-e61c33113a8f))
+    (pin "2" (uuid bf769ec2-d05f-45b3-843e-856acc8c16d6))
+    (pin "3" (uuid 5077b4fd-2ebf-4ebc-a098-35404402074f))
+    (pin "4" (uuid 52f75f41-31b2-4414-b250-0e85ab3e9846))
+    (pin "5" (uuid 1b161ec5-9f25-4fea-8485-738a758b6eee))
+    (pin "6" (uuid 55a7b0e0-9e72-446a-9802-70221b3dfa8c))
+    (pin "7" (uuid dc9432ea-4a1f-4ac6-b25a-6794fd16cde4))
+    (pin "8" (uuid 7da272e9-f29f-4684-b27a-316f3bdc85e9))
+  )
+  (label
+    "NET_001"
+    (at 22.0 36.3 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 22.0 38.9 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 22.0 41.5 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 22.0 44.1 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 48.0 46.7 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 48.0 49.3 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 48.0 51.9 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 48.0 54.5 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (symbol (lib_id "Device:R") (at 93.0 45.4 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (uuid 6e7d4988-eb48-470a-8131-5423965abf6b)
+    (property "Reference" "U2" (at 93.0 37.78 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "IC_UNK?" (at 93.0 53.019999999999996 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "SOIC-8" (at 93.0 45.4 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 3db8d33a-8bfd-46a1-8b7a-d71ef805d4a3))
+    (pin "2" (uuid c11032ec-fbb0-48e7-8694-91515ec58fbc))
+    (pin "3" (uuid 0d4b6666-4e57-42d3-9255-829bdd09679f))
+    (pin "4" (uuid ee382bfa-0079-4631-a328-3f7b6bb0e009))
+    (pin "5" (uuid 7c595b17-ba02-4fdf-97df-13d875d79d3a))
+    (pin "6" (uuid ed9a42a5-fcff-4097-9364-4c20f9d76ae7))
+    (pin "7" (uuid c4d1ae88-46cc-48ec-a01d-553e495a449a))
+    (pin "8" (uuid 380797e5-16b6-49be-9f7c-58eff536597e))
+  )
+  (label
+    "NET_001"
+    (at 80.0 36.3 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 80.0 38.9 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 80.0 41.5 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 80.0 44.1 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 106.0 46.7 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 106.0 49.3 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 106.0 51.9 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_001"
+    (at 106.0 54.5 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (symbol (lib_id "Device:R") (at 151.0 41.0 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (uuid 7e42422a-2288-4e39-8f72-3f8da5bd2f8d)
+    (property "Reference" "X_AUTO_1" (at 151.0 33.38 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "UNK?" (at 151.0 48.62 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "UNKNOWN" (at 151.0 41.0 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 97aead3c-5aee-47e3-bee1-7744cebf54dc))
+    (pin "2" (uuid b8c8b5d4-8b31-46aa-a76f-05b3ad6bc6e8))
+  )
+  (label
+    "NET_002"
+    (at 138.0 38.0 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (label
+    "NET_002"
+    (at 164.0 44.0 0)
+    (effects
+      (font (size 1.27 1.27))
+    )
+  )
+  (symbol (lib_id "Device:R") (at 209.0 41.0 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (uuid d14f6609-0b27-496a-833b-d1123100344a)
+    (property "Reference" "X_AUTO_2" (at 209.0 33.38 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "UNK?" (at 209.0 48.62 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "UNKNOWN" (at 209.0 41.0 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 6f8a59b2-9552-4884-9281-7b8a2b5975b4))
+    (pin "2" (uuid 1015e0a0-e6e6-4a14-ba12-a6a9b6c15831))
+  )
+)
