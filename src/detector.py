@@ -91,7 +91,14 @@ class PCBDetector:
         return texts
 
     def parse_value_token(self, upper : str, designator : str) -> str:
-        tokens = re.findall(r"(?<![A-Z0-9])(\d+(?:[U|K|M|R|N|P]\d+|\.\d+\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)?|\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)))(?![A-Z0-9])")
+        tokens = re.findall(r"(?<![A-Z0-9])(\d+(?:[U|K|M|R|N|P]\d+|\.\d+\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)?|\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)))(?![A-Z0-9])", upper)
+        for tok in tokens:
+            cleaned = tok.strip()
+            if cleaned and cleaned != designator:
+                return cleaned
+        return ""
+
+    def ollama_refine_metadata(self, ocr_text : str, )    
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
