@@ -76,6 +76,7 @@ class TestPipeline(unittest.TestCase):
             edited_comp = next(c for c in edited["components"] if c["designator"] == first_desig)
             self.assertEqual(edited_comp["value"], "10k")
             self.assertFalse(edited_comp["needs_review"])
-            
+            self.assertIn("10k", (out_dir / "board_sample.kicad_Sch").read_text(encoding = "utf-8"))
 
-
+if __name__ == "__main__":
+    unittest.main()
