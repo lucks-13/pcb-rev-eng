@@ -1,0 +1,124 @@
+{
+  "board_name": "4",
+  "img_size": [
+    1600,
+    1200
+  ],
+  "components": [],
+  "pins": [
+    {
+      "pin_id": "VIA_001.1",
+      "designator": "VIA_001",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        1005,
+        480
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_002.1",
+      "designator": "VIA_002",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        961,
+        500
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_003.1",
+      "designator": "VIA_003",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        940,
+        632
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_004.1",
+      "designator": "VIA_004",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        982,
+        632
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_005.1",
+      "designator": "VIA_005",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        961,
+        712
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_006.1",
+      "designator": "VIA_006",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        1005,
+        712
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "VIA_007.1",
+      "designator": "VIA_007",
+      "pin_num": "1",
+      "side": "through",
+      "xy": [
+        961,
+        757
+      ],
+      "confi": 0.75,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    }
+  ],
+  "nets": [
+    {
+      "net_name": "NET_001",
+      "pins": [
+        "VIA_001.1",
+        "VIA_002.1",
+        "VIA_003.1",
+        "VIA_004.1",
+        "VIA_005.1",
+        "VIA_006.1",
+        "VIA_007.1"
+      ],
+      "confi": 0.75,
+      "flags": []
+    }
+  ]
+}

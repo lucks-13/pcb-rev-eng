@@ -130,12 +130,18 @@ class PCBDetector:
         clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
         norm = clahe.apply(gray)
         blur = cv2.GaussianBlur(norm, (3, 3), 0)
+        _, dark_mask = cv2.threshold(blur, 65, 255, cv2.THRESH_BINARY_INV)
         edges = cv2.Canny(blur, 40, 130)
-        rect_k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
-        closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, rect_k, iterations = 2)
-        contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        small_k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+        dark_clean = cv2.morphologyEx(dark_mask, cv2.MORPH_OPEN, small_k, iterations = 1)
+        dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, small_k, iterations = 1)
+        edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, small_k, iterations = 2)
+        combined = cv2.bitwise_or(dark_clean, edge_closed)
+        contours, _ = cv2.findContours(combined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
-        min_area = max(120, int(0.0001 * w * h))
+        min_w = max(24, int(0.018 * w))
+        min_h = max(20, int(0.020 * h))
+        min_area = max(600, int(0.00035 * w * h))
         max_area = int(0.20 * w * h)
         border = 4
         for cnt in contours:
@@ -143,14 +149,14 @@ class PCBDetector:
             x2, y2 = x + bw, y + bh
             if x <= border or y <= border or x2 >= w - border or y2 >= h - border:
                 continue
-            if bw < 14 or bh < 14:
+            if bw < min_w or bh < min_h:
                 continue
             area = bw * bh
             if not (min_area <= area <= max_area):
                 continue
             cnt_area = cv2.contourArea(cnt)
             rect_fill = cnt_area / max(1.0, float(area))
-            if rect_fill < 0.35:
+            if rect_fill < 0.15:
                 continue
             aspect = bw / max(1, bh)
             if not (0.2 <= aspect <= 5.5):
