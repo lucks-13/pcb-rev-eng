@@ -58,4 +58,16 @@ class TestPipeline(unittest.TestCase):
             nets = build_netlist(top_mask, btm_mask, pins)
             draft = BroardDraft(board_name = "broard_sample", img_size = (1600, 1200), components = components, pins = pins, nets = nets)
             export_draft(draft, out_dir)
-            self.assertTrue((out_dir / "draft_board."))
+            self.assertTrue((out_dir / "draft_board.json").exists())
+            self.assertTrue((out_dir / "components.csv").exists())
+            self.assertTrue((out_dir / "bottom.csv").exists())
+            self.assertTrue((out_dir / "netlist.csv").exists())
+            self.assertTrue((out_dir / "board_sample.kicad_sch").exists())
+            pred_boxes = [c.bbox for c in components]
+            metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = pred_boxes, iou_t = 0.30)
+            self.assertEqual(metrics["tp"], float(len(pred_boxes)))
+            self.assertEqual(metrics["fp"], 0.0)
+            self.assertEqual(metrics["fn"], 0.0)
+            first_desig = components[0].designator
+            upd
+
