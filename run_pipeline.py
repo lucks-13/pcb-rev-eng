@@ -26,7 +26,14 @@ os.environ["DISABLE_MODEL_SOURCE_CHECK"] = "True"
 def load_gt_box(gt_path : Path) -> List[Tuple[int, int, int, int]]:
     with open(gt_path, "r", encoding = "utf-8") as f:
         data = json.load(f)
-    raw_
+    raw_boxes = []
+    if isinstance(data, list):
+        raw_boxes = data
+    elif isinstance(data, dict):
+        if isinstance(data.get("boxes"), list):
+            raw_boxes = data["boxes"]
+        elif isinstance(data.get("components"), list):
+            raw_boxes = [item["bbox"] for item in data["components"] if isinstance(item, dict) and "bbox" in item]
 
 def find_cand_vias(top_mask : np.ndarray, btm_mask : np.ndarray) -> list[tuple[int, int]]:
     overlap = cv2.bitwise_and(top_mask, btm_mask)
