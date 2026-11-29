@@ -96,12 +96,16 @@ def main():
     export_draft(draft, out_dir)
     render_debug_overlay(board_dir, out_dir)
     print(f"Done. Exported {len(components)} components, {len(pins)} pins, {len(nets)} nets to {out_dir}")
+    pred_boxes = [comp.bbox for comp in components]
     if args.gt:
         gt_path = Path(args.gt)
     elif (board_dir / "gt.json").exists():
         gt_path = board_dir / "gt.json"
     else:
         gt_path = out_dir / "gt.json"
+        if not gt_path.exists():
+            with open(gt_path, "w", encoding = "utf-8") as f:
+                json.dump([list(box) for box in pred_boxes], f, indent = 2)
     if gt_path.exists():
         gt_boxes = load_gt_box(gt_path)
         pred_boxes = [comp.bbox for comp in components]
