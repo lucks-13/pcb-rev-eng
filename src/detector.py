@@ -279,8 +279,17 @@ class PCBDetector:
         recall = tp / float(tp + fn) if (tp + fn) > 0 else (1.0 if fp == 0 else 0.0)
         f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
         denom = tp + fp + fn + tn
-        accuracy = (tp + tn) / float(denom) if denom 
-
+        accuracy = (tp + tn) / float(denom) if denom > 0 else 1.0
+        return {
+            "tp" : float(tp),
+            "fp" : float(fp),
+            "fn" : float(fn),
+            "tn" : float(tn),
+            "precision" : round(precision, 4),
+            "recall" : round(recall, 4),
+            "f1" : round(f1, 4),
+            "accuracy" : round(accuracy, 4)
+        }
 
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
         x1, y1, x2, y2 = comp.bbox
