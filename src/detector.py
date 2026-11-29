@@ -177,18 +177,21 @@ class PCBDetector:
         clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
         norm = clahe.apply(gray)
         blur = cv2.GaussianBlur(norm, (3, 3), 0)
-        
         raw_blur = cv2.GaussianBlur(gray, (3, 3), 0)
-        _, dark_mask = cv2.threshold(raw_blur, 44, 255, cv2.THRESH_BINARY_INV)
-        edges = cv2.Canny(blur, 60, 160)
+        bg_med = float(np.median(raw_blur))
+        p15 = float(np.percentile(raw_blur, 15))
+        dark_thresh = int(np.clip(p15 + 0.25 * (bg_med - p15), 15, max(20, bg_med - 6.0)))
+        _, dark_mask = cv2.threshold(raw_blur, dark_thresh, 255, cv2.THRESH_BINARY_INV)
+        low_edge = int(np.clip(0.66 * bg_med, 25, 120))
+        high_edge = int(np.clip(1.33 * bg_med, low_edge + 30, 220))
+        edges = cv2.Canny(blur, low_edge, high_edge)
         small_k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-        rect_k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
         dark_clean = cv2.morphologyEx(dark_mask, cv2.MORPH_OPEN, small_k, iterations = 1)
-        dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, rect_k, iterations = 1)
+        dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, small_k, iterations = 1)
         edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, small_k, iterations = 1)
-        combined = cv2.bitwise_or(dark_clean, edge_closed)
-        contours, _ = cv2.findContours(combined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        
+        contours_dark, _ = cv2.findContours(dark_clean, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contours_edge, _ = cv2.findContours(edge_closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contours = list(contours_dark) + list(contours_edge)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
         min_w = max(20, int(0.014 * w))
         min_h = max(18, int(0.015 * h))
@@ -213,11 +216,10 @@ class PCBDetector:
             if not (0.2 <= aspect <= 5.5):
                 continue
             candidates.append((area, (x, y, x2, y2)))
-
         candidates.sort(key=lambda item: item[0], reverse=True)
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
-            if any(self.iou(box, prev) > 0.30 for prev in selected):
+            if any(self.iou(box, prev) > 0.30 or self.containment(box, prev) >= 0.65 for prev in selected):
                 continue
             selected.append(box)
             if len(selected) >= 60:
