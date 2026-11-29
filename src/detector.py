@@ -120,7 +120,9 @@ class PCBDetector:
             req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data = payload, headers = {"Content-Type" : "application/json"}, method = "POST")
             with urllib.request.urlopen(req, timeout = 3.0) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
-            parsed = json.loads()
+            parsed = json.loads(body.get("response", ""))
+            if isinstance(parsed, dict):
+                return {k : str(v).strip() for k, v in parsed.items() if v }
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
