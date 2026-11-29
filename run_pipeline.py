@@ -101,7 +101,7 @@ def main():
         pred_boxes = [comp.bbox for comp in components]
         metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
         print(
-            f"Eval (IoU >= {args.iou_thres})"
+            f"Eval (IoU >= {args.iou_threshold:.2f}) | TP = {int(metrics['tp'])} | FP = {int(metrics['fp'])} | FN = {int(metrics['fn'])} | Precision = {metrics['precision']:.2f%} | Recall = {metrics['recall']:.2f%} | F1 = "
         )
     if args.package_factory:
         zip_file = export_factory_package(board_name = args.board, out_dir = out_dir, kicad_cli_path = args.kicad_cli or None)
