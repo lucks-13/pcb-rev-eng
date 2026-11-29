@@ -96,14 +96,11 @@ def main():
     export_draft(draft, out_dir)
     render_debug_overlay(board_dir, out_dir)
     print(f"Done. Exported {len(components)} components, {len(pins)} pins, {len(nets)} nets to {out_dir}")
-    gt_path = Path(args.gt) if args.gt else (board_dir / "gt.json")
-    if gt_path.exists():
-        gt_boxes = load_gt_box(gt_path)
-        pred_boxes = [comp.bbox for comp in components]
-        metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
-        print(f"Accuracy = {metrics['accuracy']:.2%} | Precision = {metrics['precision']:.2%} | TP = {int(metrics['tp'])} | FP = {int(metrics['fp'])} | FN = {int(metrics['fn'])} (IoU >= {args.iou_threshold:.2f})")
-    elif args.gt:
-        print(f"Warning : GT file not found : {gt_path}")
+    if args.gt:
+        gt_path = Path(args.gt)
+    elif (b)
 
+
+    
 if __name__ == "__main__":
     main()
