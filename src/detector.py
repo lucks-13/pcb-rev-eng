@@ -122,14 +122,16 @@ class PCBDetector:
                 body = json.loads(resp.read().decode("utf-8"))
             parsed = json.loads(body.get("response", ""))
             if isinstance(parsed, dict):
-                return {k : str(v).strip() for k, v in parsed.items() if v }
+                return {k : str(v).strip() for k, v in parsed.items() if v is not None}
+        except Exception:
+            return None
+        return None   
 
-    def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
+    def infer_part_metadata(self, ocr_text : str, raw_cls : str, use_ollama : bool = False) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
         des_match = re.search(r"(?<![A-Z0-9])([RCDULJQT]\d+)(?![A-Z0-9])", upper)
         designator = des_match.group(1) if des_match else ""
-        val_match = re.search(r"(?<![A-Z0-9])(\d+(?:[.,]\d+)?\s*(?:K|M|R|U|N|P|UH|NH|MH|PF|NF|UF|OHM|V)?)(?![A-Z0-9])", upper)
-        parsed_val = val_match.group(1).strip() if val_match and val_match.group(1).strip() != designator else ""
+        parsed_val = self._parse_value_token(upper, designator)
         for part_key, info in self.parts_db.get("known_parts", {}).items():
             if re.search(rf"(?<![A-Z0-9]){re.escape(part_key.upper())}(?![A-Z0-9])", upper):
                 ptype = info.get("part_type", "ic")
@@ -153,6 +155,17 @@ class PCBDetector:
             val = parsed_val if parsed_val else default_val
             needs_review = (parsed_val == "") or (ptype in ("capacitor", "inductor", "ic", "transistor"))
             notes = f"OCR : {ocr_text}" if ocr_text else "Designator inferred, verify value/footprint"
+            if use_ollama and needs_review and ocr_text:
+                hint = self.ollama_refine_metadata(ocr_text, designator, ptype, val, fp)
+                if hint:
+                    allowed_types = {"resistor", "capacitor", "inductor", "diode", "ic", "transistor", "connector", "unknown"}
+                    if hint.get("part_type", "").lower() in allowed_types:
+                        ptype = hint["part_type"].lower()
+                    if hint.get("value") and val.endswith("UNK?"):
+                        val = hint["value"]
+                    if hint.get("footprint") and fp == "UNKNOWN":
+                        fp = hint["footprint"]
+                    notes = f"{notes} | Ollama hint applied (review)"
             return designator, ptype, val, fp, 0.75 if parsed_val else 0.65, needs_review, notes
         if parsed_val:
             return ("", raw_cls or "unknown", parsed_val, "UNKNOWN", 0.55, True, f"OCR value candidate : {ocr_text}")
@@ -164,6 +177,7 @@ class PCBDetector:
         clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
         norm = clahe.apply(gray)
         blur = cv2.GaussianBlur(norm, (3, 3), 0)
+
         _, dark_mask = cv2.threshold(blur, 65, 255, cv2.THRESH_BINARY_INV)
         edges = cv2.Canny(blur, 40, 130)
         small_k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
@@ -171,6 +185,7 @@ class PCBDetector:
         dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, small_k, iterations = 1)
         edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, small_k, iterations = 2)
         combined = cv2.bitwise_or(dark_clean, edge_closed)
+
         contours, _ = cv2.findContours(combined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
         min_w = max(24, int(0.018 * w))
@@ -178,6 +193,7 @@ class PCBDetector:
         min_area = max(600, int(0.00035 * w * h))
         max_area = int(0.20 * w * h)
         border = 4
+
         for cnt in contours:
             x, y, bw, bh = cv2.boundingRect(cnt)
             x2, y2 = x + bw, y + bh
@@ -196,6 +212,7 @@ class PCBDetector:
             if not (0.2 <= aspect <= 5.5):
                 continue
             candidates.append((area, (x, y, x2, y2)))
+
         candidates.sort(key=lambda item: item[0], reverse=True)
         selected: List[Tuple[int, int, int, int]] = []
         for _, box in candidates:
