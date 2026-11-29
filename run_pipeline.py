@@ -109,6 +109,6 @@ def main():
         print(f"Accuracy = {metrics['accuracy']:.2%} | Precision = {metrics['precision']:.2%} | TP = {int(metrics['tp'])} | FP = {int(metrics['fp'])} | FN = {int(metrics['fn'])} (IoU >= {args.iou_threshold:.2f})")
     elif args.gt:
         print("GT file not found")
-    
+
 if __name__ == "__main__":
     main()
