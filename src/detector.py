@@ -117,7 +117,10 @@ class PCBDetector:
             "options" : {"temperature" : 0.1}
         }).encode("utf-8")
         try:
-            req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data = payload, )
+            req = urllib.request.Request(f"{host.rstrip('/')}/api/generate", data = payload, headers = {"Content-Type" : "application/json"}, method = "POST")
+            with urllib.request.urlopen(req, timeout = 3.0) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            parsed = json.loads()
 
     def infer_part_metadata(self, ocr_text : str, raw_cls : str) -> Tuple[str, str, str, str, float, bool, str]:
         upper = ocr_text.upper()
