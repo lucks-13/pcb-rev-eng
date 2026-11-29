@@ -54,7 +54,8 @@ class TestPipeline(unittest.TestCase):
             detector.ocr = None
             components, pins = detector.detect(top_aligned, btm_aligned, [])
             self.assertGreaterEqual(len(components), 2)
-            pins.append(PinNode(pin_id = "VIA_001.1", designator = "VIA_001", pin_num = "1", side = "through", xy = ))
-
-
-
+            pins.append(PinNode(pin_id = "VIA_001.1", designator = "VIA_001", pin_num = "1", side = "through", xy = (480, 380), confi = 0.75))
+            nets = build_netlist(top_mask, btm_mask, pins)
+            draft = BroardDraft(board_name = "broard_sample", img_size = (1600, 1200), components = components, pins = pins, nets = nets)
+            export_draft(draft, out_dir)
+            self.assertTrue((out_dir / "draft_board."))
