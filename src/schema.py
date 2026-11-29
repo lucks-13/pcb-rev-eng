@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field, asdict
-from typing import List, Tuple, Optional, Dict
+from typing import List, Tuple, Dict
 
 @dataclass
 class PinNode:
