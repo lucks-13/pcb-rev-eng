@@ -66,27 +66,27 @@ class PCBDetector:
 
             crop_up = cv2.resize(crop, None, fx = 2.0, fy = 2.0, interpolation = cv2.INTER_CUBIC)
             found : List = []
-            for c_
-            try:
-                if hasattr(self.ocr, "predict"):
-                    res = self.ocr.predict(crop_up)
-                    if res:
-                        for item in res:
-                            text_list = item.get("rec_texts", []) if isinstance(item, dict) else getattr(item, "rec_texts", [])
-                            scores_list = item.get("rec_scores", []) if isinstance(item, dict) else getattr(item, "rec_scores", [])
-                            for txt, conf in zip(text_list, scores_list):
-                                if float(conf) >= 0.45 and str(txt).strip():
-                                    found.append(str(txt).strip())
-                else:
-                    result = self.ocr.ocr(crop_up, cls = True)
-                    if result and result[0]:
-                        for line in result[0]:
-                            txt, conf = line[1][0], line[1][1]
-                            if conf >= 0.45 and txt.strip():
-                                found.append(txt.strip())
-            except Exception:
-                pass
-            texts.append(" | ".join(found))
+            for c_img in (crop_up, cv2.flip(crop_up, 1)):
+                try:
+                    if hasattr(self.ocr, "predict"):
+                        res = self.ocr.predict(c_img)
+                        if res:
+                            for item in res:
+                                text_list = item.get("rec_texts", []) if isinstance(item, dict) else getattr(item, "rec_texts", [])
+                                scores_list = item.get("rec_scores", []) if isinstance(item, dict) else getattr(item, "rec_scores", [])
+                                for txt, conf in zip(text_list, scores_list):
+                                    if float(conf) >= 0.40 and str(txt).strip():
+                                        found.append(str(txt).strip())
+                    else:
+                        result = self.ocr.ocr(crop_up, cls = True)
+                        if result and result[0]:
+                            for line in result[0]:
+                                txt, conf = line[1][0], line[1][1]
+                                if conf >= 0.45 and txt.strip():
+                                    found.append(txt.strip())
+                except Exception:
+                    pass
+                texts.append(" | ".join(found))
             
         return texts
 
