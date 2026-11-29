@@ -102,6 +102,8 @@ def main():
         pred_boxes = [comp.bbox for comp in components]
         metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
         print(f"Accuracy = {metrics['accuracy']:.2%} | Precision = {metrics['precision']:.2%} | TP = {int(metrics['tp'])} | FP = {int(metrics['fp'])} | FN = {int(metrics['fn'])} (IoU >= {args.iou_threshold:.2f})")
-    
+    elif args.gt:
+        print(f"Warning : GT file not found : {gt_path}")
+
 if __name__ == "__main__":
     main()
