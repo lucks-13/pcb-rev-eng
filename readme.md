@@ -1,6 +1,6 @@
-# PCB Reverse Engineering CLI
+# Local 2 layer PCB Reverse Engineering Pipeline
 
-Hello everyone! this is one of my experimental project where im trying to solve a problem where usually requires a lot of manual work which is building a pcb from scratch only with its physical image and converting them into a draft schematic.
+Hello everyone! this is one of my experimental project where im trying to solve a problem where usually requires a lot of manual work which is building a pcb from scratch only with its physical image and converting them into a draft kicad schematic.
 
 my project idea is simple but the implementing the in project is really a headache 
 
@@ -9,6 +9,8 @@ so basically what it does it 2 image [ top and bottom view of the pcb ] is given
 this project is currently use a 2 layered boards, refer sample board for references
 
 Also this project is still under development phase so consider this as a version 1
+
+# What 
 
 # How to run this project
 
