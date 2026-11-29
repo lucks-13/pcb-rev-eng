@@ -13,7 +13,8 @@ from src.factory_export import export_factory_package
 import os
 os.environ["FLAGS_use_mkldnn"] = "0"
 os.environ["PADDLE_PDX_ENABLE_MKDNN"] = "False"
-os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True")
+os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
+os.en
 os.environ["HF_HUB_OFFLINE", "1")
 os.environ["TRANSFORMERS_OFFLINE", "1")
 os.environ["YOLO_OFFLINE", "True")
