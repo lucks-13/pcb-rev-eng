@@ -24,14 +24,23 @@ def build_net_lookup(draft : BroardDraft) -> Dict[Tuple[str, str], str]:
 
 def build_lib_symbol(comp : ComponentItem, pin_count : int) -> List[str]:
     symbol_name = comp.symbol or "Device:R"
+    prefix_map = {
+        "resistor" : "R",
+        "capacitor" : "C",
+        "inductor" : "L",
+        "diode" : "D",
+        "ic" : "U",
+        "tranistor" : "Q",
+        "c"
+    }
+    ref_prefix = prefix_map.get(comp.part_type.lower(), comp.designator[:1].upper() if comp.designator else "U")
     lines = [
         f'    (symbol "{esc(symbol_name)}"',
         f'      (pin_names (offset 0.7))',
         '      (exclude_from_sim no)',
         '      (in_bom yes)',
         '      (on_board yes)',
-        '      (property "Reference" "U" (at 0 3.81 0)',
-        
+        f'      (property "Reference" "{esc(ref_prefix)}" (at 0 3.81 0)',
         '        (effects (font (size 1.27 1.27))))',
         f'      (property "Value" "{esc(comp.value)}" (at 0 1.27 0)',
         '        (effects (font (size 1.27 1.27))))',
