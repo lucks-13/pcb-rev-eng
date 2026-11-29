@@ -256,6 +256,10 @@ class PCBDetector:
     @classmethod
     def evaluate_detections(cls, p_box : List[Tuple[int, int, int, int]], gtb : List[Tuple[int, int, int, int]], iou : float = 0.30, ntn : int = 0) -> Dict[str, float]:
         mgt : Set[int] = set()
+        tp = 0
+        fp = 0
+        for pred_box in p_box:
+            b_gt_idx : Optional[int] = None
 
     def gen_pins_for_component(self, comp: ComponentItem, side: str = "top") -> List[PinNode]:
         x1, y1, x2, y2 = comp.bbox
