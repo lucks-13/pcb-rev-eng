@@ -187,6 +187,10 @@ Procedure RunImport;
 Var
   FolderPath : String;
 Begin
-  FolderPath := 'D:\Hack Club\pcb-rev-eng\outputs\sample_board';
-  ImportDraftFromFolder(FolderPath);
+  FolderPath := 'D:\Hack Club\pcb-rev-eng\outputs';
+  If InputQuery('Import Draft Schematic', 'Enter board output folder path:', FolderPath) Then
+  Begin
+    If TrimStr(FolderPath) <> '' Then
+      ImportDraftFromFolder(TrimStr(FolderPath));
+  End;
 End;

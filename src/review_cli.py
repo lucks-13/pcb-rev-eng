@@ -47,9 +47,10 @@ def apply_tweak(out_dir : Path, designator : str, value : Optional[str] = None, 
                 p["pin_id"] = f"{new_designator}.{p['pin_num']}"
         for net in data.get("nets", []):
             net["pins"] = [f"{new_designator}.{pin_ref.split('.', 1)[1]}" if pin_ref.startswith(f"{old_des}.") else pin_ref for pin_ref in net.get("pins", [])]
+    active_des = target["designator"]
     if pin_num is not None:
         for p in data.get("pins", []):
-            if p["designator"] == designator and p["pin_num"] == pin_num:
+            if p["designator"] == active_des and p["pin_num"] == pin_num:
                 if pin_x is not None:
                     p["xy"][0] = pin_x
                 if pin_y is not None:
