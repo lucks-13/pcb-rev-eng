@@ -11,7 +11,6 @@ from src.detector import PCBDetector
 from src.graph_builder import build_netlist
 from src.exporters import export_draft
 from src.review_overlay import render_debug_overlay
-from src.factory_export import export_factory_package
 import os
 os.environ["FLAGS_use_mkldnn"] = "0"
 os.environ["PADDLE_PDX_ENABLE_MKDNN"] = "False"
@@ -61,8 +60,6 @@ def main():
     parser.add_argument("--board", required = True, help = "Folder name under data/boards/")
     parser.add_argument("--weights", default = "", help = "Optional path to YOLO .pt weights")
     parser.add_argument("--out-dir", default = "", help = "Optional custom output dir.")
-    parser.add_argument("--package-factory", action = "store_true", help = "Export Gerbers")
-    parser.add_argument("--kicad-cli", default = "", help = "Optional path to kicad cli executable")
     parser.add_argument("--gt", default = "", help = "Optional path to ground truth json file for evaluation")
     parser.add_argument("--iou-threshold", type = float, default = 0.30, help = "IoU threshold for detection evaluation")
     args = parser.parse_args()
@@ -108,7 +105,6 @@ def main():
                 json.dump([list(box) for box in pred_boxes], f, indent = 2)
     if gt_path.exists():
         gt_boxes = load_gt_box(gt_path)
-        pred_boxes = [comp.bbox for comp in components]
         metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
         print(f"Accuracy = {metrics['accuracy']:.2%} | Precision = {metrics['precision']:.2%} | TP = {int(metrics['tp'])} | FP = {int(metrics['fp'])} | FN = {int(metrics['fn'])} (IoU >= {args.iou_threshold:.2f})")
     elif args.gt:

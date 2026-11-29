@@ -79,7 +79,7 @@ Var
   BtmLines, NetLines, Fields : TStringList;
   BtmPath, NetPath : String;
   I, ColIdx, RowIdx : Integer;
-  Desig, PartType, PartVal, Footprint : String;
+  Desig, PartVal, Footprint : String;
   BaseX, BaseY, StepX, StepY, CurX, CurY : TCoord;
   Comp : ISch_Component;
   Iter : ISch_Iterator;
@@ -132,7 +132,6 @@ Begin
         If Fields.Count < 4 Then Continue;
 
         Desig     := Fields[0];
-        PartType  := Fields[1];
         PartVal   := Fields[2];
         Footprint := Fields[3];
 
