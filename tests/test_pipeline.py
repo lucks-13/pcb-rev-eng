@@ -43,4 +43,13 @@ class TestPipeline(unittest.TestCase):
             btm_raw = cv2.imread(str(board_dir / "bottom.png"))
             th, tw = top_raw.shape[:2]
             bh, bw = btm_raw.shape[:2]
-            top_aligned = warp_board(top_raw, [[0, 0], [tw]])
+            top_aligned = warp_board(top_raw, [[0, 0], [tw - 1, 0], [tw - 1, th - 1], [0, th - 1]], out_size = (1600, 1200))
+            btm_wraped = warp_board(btm_raw, [[0, 0], [bw - 1, 0], [bw - 1, bh - 1], [0, bh - 1]], out_size = (1600, 1200))
+            btm_aligned = align_btm_to_top(top_aligned, btm_wraped)
+            top_mask = extract_trace_mark(top_aligned)
+            btm_mask = extract_trace_mark(btm_aligned)
+            self.assertEqual(top_mask.shape, (1200, 1600))
+            self.assertEqual(btm_mask.shape, (1200, 1600))
+            de
+
+
