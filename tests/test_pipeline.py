@@ -37,3 +37,10 @@ class TestPipeline(unittest.TestCase):
             board_dir = tmp_path / "board_sample"
             out_dir = tmp_path / "out_sample"
             parts_db_path = tmp_path / "parts_db.json"
+            sample_board(board_dir)
+            parts_db_path.write_text(json.dumps({"footprints" : {"0805" : {"pins" : ["1", "2"]}}, "known_parts" : {}}), encoding = "utf-8")
+            top_raw = cv2.imread(str(board_dir / "top.png"))
+            btm_raw = cv2.imread(str(board_dir / "bottom.png"))
+            th, tw = top_raw.shape[:2]
+            bh, bw = btm_raw.shape[:2]
+            top_aligned = warp_board(top_raw, [[0, 0], [tw]])
