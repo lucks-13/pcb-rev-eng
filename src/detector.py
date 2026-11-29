@@ -177,16 +177,18 @@ class PCBDetector:
         clahe = cv2.createCLAHE(clipLimit = 2.0, tileGridSize = (8, 8))
         norm = clahe.apply(gray)
         blur = cv2.GaussianBlur(norm, (3, 3), 0)
+        
         raw_blur = cv2.GaussianBlur(gray, (3, 3), 0)
-        _, dark_mask = cv2.threshold(raw_blur, 55, 255, cv2.THRESH_BINARY_INV)
-        edges = cv2.Canny(blur, 50, 150)
-        rect_k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+        _, dark_mask = cv2.threshold(raw_blur, 44, 255, cv2.THRESH_BINARY_INV)
+        edges = cv2.Canny(blur, 60, 160)
         small_k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+        rect_k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
         dark_clean = cv2.morphologyEx(dark_mask, cv2.MORPH_OPEN, small_k, iterations = 1)
         dark_clean = cv2.morphologyEx(dark_clean, cv2.MORPH_CLOSE, rect_k, iterations = 1)
-        edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, rect_k, iterations = 2)
+        edge_closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, small_k, iterations = 1)
         combined = cv2.bitwise_or(dark_clean, edge_closed)
         contours, _ = cv2.findContours(combined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        
         candidates: List[Tuple[int, Tuple[int, int, int, int]]] = []
         min_w = max(20, int(0.014 * w))
         min_h = max(18, int(0.015 * h))

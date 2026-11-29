@@ -4,8 +4,53 @@
     1600,
     1200
   ],
-  "components": [],
+  "components": [
+    {
+      "designator": "X_AUTO_1",
+      "part_type": "candidate",
+      "value": "UNK?",
+      "footprint": "UNKNOWN",
+      "bbox": [
+        880,
+        244,
+        1223,
+        331
+      ],
+      "confi": 0.4,
+      "notes": "Unclassified part, OCR : DS | 2214",
+      "needs_review": true,
+      "symbol": ""
+    }
+  ],
   "pins": [
+    {
+      "pin_id": "X_AUTO_1.1",
+      "designator": "X_AUTO_1",
+      "pin_num": "1",
+      "side": "bottom",
+      "xy": [
+        880,
+        287
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
+    {
+      "pin_id": "X_AUTO_1.2",
+      "designator": "X_AUTO_1",
+      "pin_num": "2",
+      "side": "bottom",
+      "xy": [
+        1223,
+        287
+      ],
+      "confi": 0.34,
+      "source": "inferred",
+      "needs_review": false,
+      "notes": ""
+    },
     {
       "pin_id": "VIA_001.1",
       "designator": "VIA_001",
