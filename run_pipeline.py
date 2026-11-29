@@ -66,8 +66,10 @@ def main():
     
     raw_vias_xy = find_cand_vias(top_mask, btm_mask)
     detector = PCBDetector(parts_db_path = Path("data/parts_db.json"), yolo_weights = Path(args.weights) if args.weights else None, use_gpu = False)
-    components, pins = detector.detect(top_align, btm_align,vias_xy)
-    
+    components, pins = detector.detect(top_align, btm_align, [])
+    vias_xy = [(vx, vy) for (vx, vy) in raw_vias_xy if not any (c.bbox[0] <= vx <= c.bbox[2] and c.bbox[1] <= vy <= c.bbox[3] for c in components)]
+    for idx, (vx, vy) in 
+
     nets = build_netlist(top_mask, btm_mask, pins)
     draft = BroardDraft(board_name = args.board, img_size = (1600, 1200), components = components, pins = pins, nets = nets)
     export_draft(draft, out_dir)
