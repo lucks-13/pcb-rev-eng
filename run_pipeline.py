@@ -23,6 +23,11 @@ os.environ["YOLO_OFFLINE"] = "True"
 os.environ["ULTRALYTICS_OFFLINE"] = "True"
 os.environ["DISABLE_MODEL_SOURCE_CHECK"] = "True"
 
+def load_gt_box(gt_path : Path) -> List[Tuple[int, int, int, int]]:
+    with open(gt_path, "r", encoding = "utf-8") as f:
+        data = json.load(f)
+    raw_
+
 def find_cand_vias(top_mask : np.ndarray, btm_mask : np.ndarray) -> list[tuple[int, int]]:
     overlap = cv2.bitwise_and(top_mask, btm_mask)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
@@ -82,7 +87,10 @@ def main():
     if args.gt:
         gt_boxes = load_gt_box(Path(args.gt))
         pred_boxes = [comp.bbox for comp in components]
-        
+        metrics = PCBDetector.evaluate_detections(p_box = pred_boxes, gtb = gt_boxes, iou_t = args.iou_threshold)
+        print(
+
+        )
     if args.package_factory:
         zip_file = export_factory_package(board_name = args.board, out_dir = out_dir, kicad_cli_path = args.kicad_cli or None)
         print(f"Packaged factory bundle : {zip_file}")
