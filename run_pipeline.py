@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 import cv2
 import numpy as np
-from src.schema import BroardDraft
+from src.schema import BroardDraft, PinNode
 from src.align import warp_board, align_btm_to_top
 from src.vision import extract_trace_mark
 from src.detector import PCBDetector
@@ -63,7 +63,6 @@ def main():
     cv2.imwrite(str(out_dir / "bottom_aligned.png"), btm_align)
     cv2.imwrite(str(out_dir / "top_trace_mask.png"), top_mask)
     cv2.imwrite(str(out_dir / "bottom_trace_mask.png"), btm_mask)
-    
     raw_vias_xy = find_cand_vias(top_mask, btm_mask)
     detector = PCBDetector(parts_db_path = Path("data/parts_db.json"), yolo_weights = Path(args.weights) if args.weights else None, use_gpu = False)
     components, pins = detector.detect(top_align, btm_align, [])
@@ -71,8 +70,6 @@ def main():
     for idx, (vx, vy) in enumerate(vias_xy, start = 1):
         via_id = f"VIA_{idx:03d}"
         pins.append(PinNode(pin_id = f"{via_id}.1", designator = via_id, pin_num = "1", side = "through", xy = (int(vx), int(vy)), confi = 0.75))
-        
-
     nets = build_netlist(top_mask, btm_mask, pins)
     draft = BroardDraft(board_name = args.board, img_size = (1600, 1200), components = components, pins = pins, nets = nets)
     export_draft(draft, out_dir)
@@ -81,5 +78,6 @@ def main():
     if args.package_factory:
         zip_file = export_factory_package(board_name = args.board, out_dir = out_dir, kicad_cli_path = args.kicad_cli or None)
         print(f"Packaged factory bundle : {zip_file}")
+
 if __name__ == "__main__":
     main()
